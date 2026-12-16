@@ -15,7 +15,11 @@ source:
 build:
   number: 1
   script:
-    - ${{ PYTHON }} -m pip install . -vvv
+    # rapidfuzz caps its CMake policies at 3.30, which leaves CMP0190 OLD. When
+    # cross-compiling, FindPython then never queries the (crossenv) interpreter,
+    # so its ABI flags come back empty and the free-threaded ABI ("t") that
+    # scikit-build-core requests is rejected.
+    - ${{ PYTHON }} -m pip install . -vvv -Ccmake.define.CMAKE_POLICY_DEFAULT_CMP0190=NEW
 
 requirements:
   build:
