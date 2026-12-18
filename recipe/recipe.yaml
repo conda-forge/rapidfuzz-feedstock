@@ -41,6 +41,7 @@ requirements:
     - scikit-build-core >=0.11
     - wheel
     - setuptools
+    - hatch-fancy-pypi-readme
   run:
     - python
     - numpy
