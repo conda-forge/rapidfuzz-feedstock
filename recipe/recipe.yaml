@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: rapidfuzz
-  version: "3.14.7"
+  version: "4.0.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec
+  sha256: eb3b2e6f3b2837339960b75bd151c7f782cda7f98b514403bea86c8b395dddde
 
 build:
-  number: 1
+  number: 0
   script:
     # rapidfuzz caps its CMake policies at 3.30, which leaves CMP0190 OLD. When
     # cross-compiling, FindPython then never queries the (crossenv) interpreter,
